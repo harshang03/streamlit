@@ -28,6 +28,8 @@ export const StyledStackTrace = styled.pre(({ theme }) => ({
   margin: 0,
   borderRadius: theme.radii.default,
   padding: theme.spacing.lg,
+  paddingRight: `calc(${theme.spacing.lg} + ${theme.spacing.md})`,
+  scrollPaddingRight: `calc(${theme.spacing.lg} + ${theme.spacing.md})`,
   border: `${theme.sizes.borderWidth} solid ${theme.colors.borderColor}`,
 }))
 

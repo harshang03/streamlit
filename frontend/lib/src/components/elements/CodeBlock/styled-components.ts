@@ -24,6 +24,9 @@ const codeLink: CSSObject = {
   },
 }
 
+const getHorizontalScrollEndPadding = (theme: Theme): string =>
+  `calc(${theme.iconSizes.threeXL} + ${theme.spacing.sm})`
+
 export const StyledInlineCode = styled.code(({ theme }) => ({
   padding: "0.2em 0.4em",
   overflowWrap: "break-word",
@@ -97,8 +100,10 @@ export const StyledPre = styled.pre<StyledCodeProps>(
 
     // Add padding around the code
     padding: theme.spacing.lg,
-    // Add padding to the right to account for the copy button
-    paddingRight: theme.iconSizes.threeXL,
+    // Keep right breathing room when content is scrolled to the end.
+    // This also avoids text sitting directly under the copy button hotspot.
+    paddingRight: getHorizontalScrollEndPadding(theme),
+    scrollPaddingRight: getHorizontalScrollEndPadding(theme),
 
     code: { ...codeBlockStyle(theme, wrapLines) },
 

@@ -42,9 +42,11 @@ describe("ErrorElement element", () => {
     const props = getProps()
     render(<ErrorElement {...props} />)
 
-    expect(screen.getByTestId("stErrorElementStack")).toHaveTextContent(
-      "Line 1 Line 2"
-    )
+    const stack = screen.getByTestId("stErrorElementStack")
+    expect(stack).toHaveTextContent("Line 1 Line 2")
+    const styles = getComputedStyle(stack)
+    expect(styles.paddingRight).not.toBe("0px")
+    expect(styles.scrollPaddingRight).not.toBe("0px")
   })
 
   it("does not render the stack when not defined", () => {

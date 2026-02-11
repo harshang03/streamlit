@@ -38,6 +38,13 @@ describe("CustomCodeTag Element", () => {
     const { baseElement } = render(<StreamlitSyntaxHighlighter {...props} />)
 
     expect(baseElement.querySelectorAll("pre code")).toHaveLength(1)
+    const pre = baseElement.querySelector("pre")
+    expect(pre).not.toBeNull()
+    if (pre) {
+      const styles = getComputedStyle(pre)
+      expect(styles.paddingRight).not.toBe("0px")
+      expect(styles.scrollPaddingRight).not.toBe("0px")
+    }
   })
 
   it("should render as plaintext", () => {

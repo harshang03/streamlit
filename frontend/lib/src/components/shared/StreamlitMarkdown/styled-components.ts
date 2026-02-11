@@ -287,6 +287,14 @@ export const StyledStreamlitMarkdown =
           marginBottom: theme.spacing.lg,
         },
 
+        // Markdown code fences should keep a small gutter on the right edge
+        // when users scroll horizontally through long lines.
+        pre: {
+          overflowX: "auto",
+          paddingRight: theme.spacing.lg,
+          scrollPaddingRight: theme.spacing.lg,
+        },
+
         tr: {
           borderTop: `${theme.sizes.borderWidth} solid ${theme.colors.dataframeBorderColor}`,
         },
